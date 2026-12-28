@@ -1,61 +1,62 @@
 # FieldPack
 
-为 PC 游戏 **《Roshutsu & H》/ LilyChan Roshutsu** 制作的 BepInEx 插件。
+**A Tarkov-like extraction gameplay mod project for Roshutsu_H.**
 
-> 当前版本：**0.9.2.3**  
-> 加载器：BepInEx 6（Unity IL2CPP）  
-> 仓库只放源代码与说明；编译好的运行包请到本仓库的 **Releases** 下载。
+FieldPack is a BepInEx 6 (Unity IL2CPP) mod for Roshutsu_H. The current release expands the inventory and shop layer alongside the home-base experience: aquarium collection and display, three-slot pan cooking, figurine snapshots, and related UI improvements.
 
-## 这是什么
+- **Game:** Roshutsu_H
+- **Version:** 0.9.2.3
+- **Loader:** BepInEx 6 (Unity IL2CPP)
+- **Source code:** included in this repository; compiled runtime builds are available under **Releases**.
 
-FieldPack 是一个偏“营地/家里”玩法的扩展包：在尽量不改动原版核心流程的前提下，补充背包与商店交互、鱼缸及居民展示、平底锅三槽料理、手办收藏和一些界面便利功能。
+## Downloads
 
-当前源码按功能拆在 `src/FieldPack/`：
+Download the latest `FieldPack-v0.9.2.3-BepInEx.zip` from **Releases**.
 
-- `Inventory.cs`、`FoodUpdate.cs`：背包、食物和商店解锁相关逻辑；
-- `Aquarium.cs`、`AquariumDisplay.cs`：鱼缸、鱼的展示与存档；
-- `PanCooking.cs`：平底锅三槽料理和食谱图鉴；
-- `Core.cs`、`World.cs`、`UI.cs`、`Plugin.cs`：场景/世界对象、界面和插件入口。
+## Installation
 
-## 下载与安装
+1. Back up your save files first.
+2. Make sure your game has a compatible **BepInEx 6 (Unity IL2CPP)** installation. The first launch may take a little longer while BepInEx generates the IL2CPP interop assemblies.
+3. Extract the ZIP into your game root directory and merge the `BepInEx` folder. The resulting layout should look similar to:
 
-1. 到 **Releases** 下载最新版本的 `FieldPack-v0.9.2.3-BepInEx.zip`。
-2. 确认游戏已经安装与之兼容的 **BepInEx 6（IL2CPP）**。第一次使用 IL2CPP 插件时，BepInEx 生成互操作程序集可能需要等待一会儿。
-3. **先备份原生存档**。
-4. 把压缩包解压到游戏根目录，合并 `BepInEx` 文件夹；正常路径下应能看到类似：
+```text
+BepInEx/
+└── plugins/
+    └── FieldPack/
+        ├── FieldPack.dll
+        └── ...
+```
 
-   ```text
-   BepInEx/
-   └── plugins/
-       └── FieldPack/
-           ├── FieldPack.dll
-           └── ...
-   ```
+4. Launch the game. If the mod does not appear to load, restart the game once and check `BepInEx/LogOutput.log` for FieldPack entries.
 
-5. 启动游戏。若没有生效，先退出游戏再启动一次，并查看 `BepInEx/LogOutput.log` 中是否有 FieldPack 的加载记录。
+To uninstall, close the game and remove the `FieldPack` folder under `BepInEx/plugins/`. Back up your saves before doing so.
 
-卸载时退出游戏，删除 `BepInEx/plugins/` 下的 FieldPack 文件夹即可；存档是否可继续使用取决于各功能的数据写入方式，操作前仍建议备份。
+## Features in 0.9.2.3
 
-## 当前版本
+- Inventory and shop quality-of-life features, including expanded food handling.
+- Aquarium residents with collection, display, and save support.
+- Three-slot frying pan cooking with 10 fixed recipes and a progressive recipe collection.
+- Figurine capture and glass-cabinet display.
+- UI and input interaction improvements.
 
-**0.9.2.3** 主要修复“快速回家后玻璃柜里的手办变成空白底座”的问题；同时包含 0.9.2.0～0.9.2.2 的平底锅料理、输入范围与鱼缸空手提示修复。
+See [CHANGELOG.md](CHANGELOG.md) for more details.
 
-更早版本的变化见 [CHANGELOG.md](CHANGELOG.md)。
+## Source layout
 
-## Compatibility / English
+All source files are in the repository root:
 
-FieldPack is a BepInEx 6 (Unity IL2CPP) mod for **Roshutsu & H**. It adds home/field convenience features including aquarium collection and display, three-slot pan cooking, figurine snapshots, and related inventory/shop/UI improvements.
+- `Inventory.cs`, `FoodUpdate.cs` — inventory, food, and shop unlock logic
+- `Aquarium.cs`, `AquariumDisplay.cs` — aquarium residents, models, and persistence
+- `PanCooking.cs` — three-slot cooking and recipe collection
+- `Core.cs`, `World.cs`, `UI.cs`, `Plugin.cs` — world objects, UI, and plugin entry point
+- `FieldPack.csproj` — .NET 6 project file
 
-Download the latest `FieldPack-v0.9.2.3-BepInEx.zip` from **Releases**, back up your saves, then extract it into the game root so the files merge with `BepInEx/plugins/FieldPack/`. This repository contains source code only; game binaries and runtime asset packs are not part of the Git history.
+To rebuild locally, configure the reference paths in the project file for your own game and BepInEx installation. Game assemblies and BepInEx runtime files are not included in this repository.
 
-## 兼容性与注意
+## Compatibility and notes
 
-- 仅针对源码当前对应的游戏版本制作。游戏更新后 IL2CPP 方法地址可能变化，需要重新测试。
-- 与其他修改背包、商店、场景家具或存档字段的 Mod 同开可能有冲突，建议先单独测试。
-- 这是非官方同人 Mod，与游戏原作者及 BepInEx 项目无隶属关系。
-- 发布包中如含原版游戏派生资源，请在传播前确认符合当地法律和原版许可；不要上传游戏本体、付费内容或他人的私有素材。
-- 本仓库的代码许可证待作者选定后补充；在选定前默认保留所有权利。
-
-## 源码状态
-
-这里是 v0.9.2.3 对应的 C# 源码。`FieldPack.csproj` 引用游戏侧程序集，直接克隆后可阅读代码，但要重新编译需按自己的游戏目录配置引用路径和 BepInEx 6 IL2CPP 生成程序集。仓库不附带这些依赖。
+- Built for the version of Roshutsu_H supported by the current source. Game updates may break IL2CPP interop or hooks and require retesting.
+- Other mods that change the inventory, shop, scene furniture, or save fields may conflict. Test FieldPack on its own first.
+- This is an unofficial fan mod and is not affiliated with the original game or the BepInEx project.
+- Only distribute your own code and permitted assets. Do not upload the game itself, paid content, or private assets from others.
+- A source-code license has not been finalized yet. Until one is added, all rights are reserved by the author.
